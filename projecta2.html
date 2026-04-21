@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VILLAMN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+  box-sizing:border-box;
+}
+
+html, body{
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+  font-family:Inter;
+  background:#fff;
+  color:#858585;
+}
+
+/* ✅ FIX FLEX LAYOUT */
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== HEADER ===== */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(14px);
+  z-index:100;
+}
+
+.nav-inner{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:clamp(12px, 2vw, 18px) clamp(16px, 4vw, 60px);
+  gap:20px;
+}
+
+.logo img{
+  height:clamp(65px, 2.2vw, 75px);
+  width:auto;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:clamp(12px, 2vw, 26px);
+  flex-wrap:wrap;
+}
+
+nav a,
+.lang-switch span{
+  font-size:clamp(12px, 0.9vw, 14px);
+  color:#858585;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+nav a:hover,
+.lang-switch span:hover{
+  color:#111;
+}
+
+.lang-switch{
+  display:flex;
+  gap:6px;
+}
+
+.slash{opacity:0.4;}
+
+/* ===== MAIN FIX ===== */
+.main{
+  display:flex;
+  flex:1;
+  padding-top:80px;
+}
+
+/* LEFT */
+.left{
+  width:50%;
+  padding:120px 80px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.left h1{
+  font-size:32px;
+  color:#111;
+  margin-bottom:20px;
+}
+
+.left p{
+  font-size:15px;
+  line-height:1.8;
+  max-width:500px;
+}
+
+/* RIGHT */
+.right{
+  width:50%;
+  position:relative;
+  overflow:hidden;
+}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  inset:0;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  opacity:0;
+  transition:0.8s;
+  cursor:zoom-in;
+  pointer-events:none;
+}
+
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ARROWS */
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:#fff;
+  cursor:pointer;
+  user-select:none;
+  background:none;
+  border:none;
+}
+
+.arrow.left{left:15px;}
+.arrow.right{right:15px;}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.lightbox.active{display:flex;}
+
+.lightbox img{
+  max-width:90vw;
+  max-height:90vh;
+  object-fit:contain;
+}
+
+.lb-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:40px;
+  color:white;
+  cursor:pointer;
+}
+
+.lb-left{left:20px;}
+.lb-right{right:20px;}
+
+/* ===== FOOTER ===== */
+.footer{
+  padding:40px 80px;
+  border-top:1px solid rgba(133,133,133,0.2);
+  background:#fff;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  color:#858585;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .main{
+    flex-direction:column;
+  }
+
+  .left, .right{
+    width:100%;
+  }
+
+  .left{
+    padding:100px 20px;
+  }
+
+  .right{
+    height:70vh;
+  }
+
+  .footer{
+    padding:30px 20px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:10px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-inner">
+
+    <div class="logo">
+      <img src="images/logo.png">
+    </div>
+
+    <div class="nav-right">
+
+      <a href="index.html" data-ru="Главная" data-en="Main">Main</a>
+      <a href="services.html" data-ru="Услуги" data-en="Services">Services</a>
+      <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Contacts</a>
+
+      <div class="lang-switch">
+        <span onclick="setLang('ru')">RU</span>
+        <span class="slash">/</span>
+        <span onclick="setLang('en')">EN</span>
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+
+<div class="main">
+
+  <div class="left">
+    <h1 data-ru="Villa Mn" data-en="Villa Mn"></h1>
+
+    <p data-ru="Проект виллы 400 м2.
+                Выполнен в средиземноморском стиле."
+       data-en="Architectural villa design 400 sq.m. 
+                Realized in mediterranian style."></p>
+  </div>
+
+  <div class="right" id="gallery">
+
+    <div class="arrow left" onclick="prevSlide()">‹</div>
+    <div class="arrow right" onclick="nextSlide()">›</div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>BAAF ARCHITECTS © 2026</div>
+    <div>Architecture · Interior Design · Supervision</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-arrow lb-left" onclick="lbPrev()">‹</div>
+  <img id="lightboxImg">
+  <div class="lb-arrow lb-right" onclick="lbNext()">›</div>
+</div>
+
+<script>
+
+/* LANGUAGE */
+function setLang(lang){
+  document.querySelectorAll('[data-ru]').forEach(el=>{
+    const text = el.getAttribute('data-' + lang);
+    if(text) el.textContent = text;
+  });
+  localStorage.setItem('lang', lang);
+}
+setLang(localStorage.getItem('lang') || 'en');
+
+/* IMAGES */
+const images = [
+  "images/villamn/1.jpg",
+  "images/villamn/2.jpg",
+  "images/villamn/3.jpg",
+  "images/villamn/4.jpg",
+  "images/villamn/5.jpg",
+  "images/villamn/6.jpg",
+  "images/villamn/7.jpg",
+  "images/villamn/8.jpg",
+  "images/villamn/9.jpg",
+  "images/villamn/10.jpg",
+  "images/villamn/11.jpg",
+  "images/villamn/12.jpg"
+];
+
+/* SLIDES */
+const gallery = document.getElementById('gallery');
+
+images.forEach((src,i)=>{
+  const div = document.createElement('div');
+  div.className = 'slide' + (i===0?' active':'');
+  div.style.backgroundImage = `url('${src}')`;
+  div.onclick = ()=>openLB(i);
+  gallery.appendChild(div);
+});
+
+const slides = document.querySelectorAll('.slide');
+
+let index = 0;
+
+function nextSlide(){
+  index = (index+1)%slides.length;
+  update();
+}
+
+function prevSlide(){
+  index = (index-1+slides.length)%slides.length;
+  update();
+}
+
+function update(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+}
+
+setInterval(nextSlide,5000);
+
+/* LIGHTBOX */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+
+let lbIndex = 0;
+
+function openLB(i){
+  lbIndex = i;
+  lightbox.classList.add('active');
+  lightboxImg.src = images[i];
+}
+
+function lbNext(){
+  lbIndex = (lbIndex+1)%images.length;
+  lightboxImg.src = images[lbIndex];
+}
+
+function lbPrev(){
+  lbIndex = (lbIndex-1+images.length)%images.length;
+  lightboxImg.src = images[lbIndex];
+}
+
+lightbox.onclick = (e)=>{
+  if(e.target===lightbox) lightbox.classList.remove('active');
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BAAFARCHITECTS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL FIX ===== */
+*{
+  box-sizing:border-box;
+}
+
+html, body{
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+  font-family:Inter;
+  background:#fff;
+  color:#858585;
+  padding-top:80px;
+}
+
+/* ===== HEADER ===== */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(14px);
+  z-index:100;
+}
+
+/* FLUID HEADER */
+.nav-inner{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:clamp(12px, 2vw, 18px) clamp(16px, 4vw, 60px);
+  gap:20px;
+}
+
+/* LOGO */
+.logo img{
+  height:clamp(65px, 2.2vw, 75px);
+  width:auto;
+}
+
+/* RIGHT MENU */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:clamp(12px, 2vw, 26px);
+  flex-wrap:wrap;
+}
+
+/* ===== NAV LINKS + LANG ===== */
+nav a,
+.lang-switch span{
+  font-size:clamp(12px, 0.9vw, 14px);
+  color:#858585;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+/* HOVER EFFECT */
+nav a:hover,
+.lang-switch span:hover{
+  color:#111;
+}
+
+.lang-switch{
+  display:flex;
+  gap:6px;
+}
+
+.slash{
+  opacity:0.4;
+}
+
+/* ===== MOBILE HEADER ===== */
+@media (max-width:768px){
+  .nav-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .nav-right{
+    width:100%;
+    justify-content:space-between;
+  }
+}
+
+@media (max-width:480px){
+  .nav-right{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:65vh;
+  display:flex;
+  align-items:center;
+  padding:0 80px;
+}
+
+.hero h1{
+  font-size:42px;
+  color:#111;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:18px;
+  color:#858585;
+  max-width:520px;
+  line-height:1.6;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  padding:80px;
+}
+
+.section h2{
+  font-size:20px;
+  color:#111;
+  font-weight:400;
+  margin-bottom:30px;
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  text-decoration:none;
+  color:inherit;
+}
+
+.card img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  transition:0.5s;
+}
+
+.card:hover img{
+  transform:scale(1.05);
+}
+
+.card-title{
+  margin-top:10px;
+  font-size:16px;
+  color:#111;
+}
+
+.card-sub{
+  font-size:13px;
+  color:#858585;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  padding:40px 80px;
+  border-top:1px solid rgba(133,133,133,0.2);
+  margin-top:80px;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  color:#858585;
+}
+
+/* FOOTER MOBILE */
+@media (max-width:768px){
+  .footer{
+    padding:30px 20px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-start;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<nav>
+  <div class="nav-inner">
+
+    <div class="logo">
+      <img src="images/logo.png">
+    </div>
+
+    <div class="nav-right">
+
+      <a href="main.html" data-ru="Главная" data-en="Main">Main</a>
+      <a href="services.html" data-ru="Услуги" data-en="Services">Services</a>
+      <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Contacts</a>
+
+      <div class="lang-switch">
+        <span onclick="setLang('ru')">RU</span>
+        <span class="slash">/</span>
+        <span onclick="setLang('en')">EN</span>
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+
+  <div>
+
+    <h1 data-ru="Современная архитектура и дизайн"
+        data-en="Modern architecture and design"></h1>
+
+    <p data-ru="Мы создаём архитектуру и интерьеры вне времени.
+		Каждый проект — это точный баланс между нашим видением и индивидуальностью клиента.
+		Мы работаем с натуральными материалами, сдержанной палитрой и вниманием к деталям.
+		Ничего случайного. Всё имеет смысл.
+		Результат — архитектура, которая ощущается естественной, личной и долговечной."
+       data-en="We design timeless architecture and spaces.
+		Each project is a precise balance between our vision and the client’s individuality.
+		We work with natural materials, restrained palettes, and exacting detail.
+		Nothing is accidental. Everything has purpose.
+		The result is architecture that feels effortless, personal, and enduring."></p>
+
+  </div>
+
+</section>
+
+<!-- ===== GALLERY 1 ===== -->
+<section class="section">
+
+  <h2 data-ru="Дизайн интерьера" data-en="Interior Design"></h2>
+
+  <div class="grid">
+
+    <a href="project1.html" class="card">
+      <img src="images/project1.jpg">
+      <div class="card-title" data-ru="Novo 302" data-en="Novo 302"></div>
+      <div class="card-sub" data-ru="Москва | 2025" data-en="Moscow | 2025"></div>
+    </a>
+
+    <a href="project2.html" class="card">
+      <img src="images/project2.jpg">
+      <div class="card-title" data-ru="Novo 345" data-en="Novo 345"></div>
+      <div class="card-sub" data-ru="Москва | 2025" data-en="Moscow | 2025"></div>
+    </a>
+
+    <a href="project3.html" class="card">
+      <img src="images/project3.jpg">
+      <div class="card-title" data-ru="Budva P53" data-en="Budva P53"></div>
+      <div class="card-sub" data-ru="Черногория | 2024" data-en="Montenegro | 2024"></div>
+    </a>
+
+    <a href="project4.html" class="card">
+      <img src="images/project4.jpg">
+      <div class="card-title" data-ru="Budva P55" data-en="Budva P55"></div>
+      <div class="card-sub" data-ru="Черногория | 2024" data-en="Montenegro | 2024"></div>
+    </a>
+
+    <a href="project5.html" class="card">
+      <img src="images/project5.jpg">
+      <div class="card-title" data-ru="Pano 301" data-en="Pano 301"></div>
+      <div class="card-sub" data-ru="Черногория | 2023" data-en="Montenegro | 2023"></div>
+    </a>
+
+    <a href="project6.html" class="card">
+      <img src="images/project6.jpg">
+      <div class="card-title" data-ru="Pano 302" data-en="Pano 302"></div>
+      <div class="card-sub" data-ru="Черногория | 2023" data-en="Montenegro | 2023"></div>
+    </a>
+
+    <a href="project7.html" class="card">
+      <img src="images/project7.jpg">
+      <div class="card-title" data-ru="Pano 303" data-en="Pano 303"></div>
+      <div class="card-sub" data-ru="Черногория | 2023" data-en="Montenegro | 2023"></div>
+    </a>
+
+    <a href="project8.html" class="card">
+      <img src="images/project8.jpg">
+      <div class="card-title" data-ru="Orange ZB" data-en="Orange ZB"></div>
+      <div class="card-sub" data-ru="Черногория | 2023" data-en="Montenegro | 2023"></div>
+    </a>
+
+    <a href="project9.html" class="card">
+      <img src="images/project9.jpg">
+      <div class="card-title" data-ru="Mozh K" data-en="Mozh K"></div>
+      <div class="card-sub" data-ru="Москва | 2022" data-en="Moscow | 2022"></div>
+    </a>
+
+    <a href="project10.html" class="card">
+      <img src="images/project10.jpg">
+      <div class="card-title" data-ru="M City" data-en="M City"></div>
+      <div class="card-sub" data-ru="Москва | 2021" data-en="Moscow | 2021"></div>
+    </a>
+
+    <a href="project11.html" class="card">
+      <img src="images/project11.jpg">
+      <div class="card-title" data-ru="Loft Zil" data-en="Loft Zil"></div>
+      <div class="card-sub" data-ru="Москва | 2021" data-en="Moscow | 2021"></div>
+    </a>
+
+    <a href="project12.html" class="card">
+      <img src="images/project12.jpg">
+      <div class="card-title" data-ru="Zil" data-en="Zil"></div>
+      <div class="card-sub" data-ru="Москва | 2021" data-en="Moscow | 2021"></div>
+    </a>
+
+    <a href="project13.html" class="card">
+      <img src="images/project13.jpg">
+      <div class="card-title" data-ru="Viva" data-en="Viva"></div>
+      <div class="card-sub" data-ru="Москва | 2020" data-en="Moscow | 2020"></div>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ===== GALLERY 2 ===== -->
+<section class="section">
+
+  <h2 data-ru="Архитектура" data-en="Architecture"></h2>
+
+  <div class="grid">
+
+    <a href="projecta1.html" class="card">
+      <img src="images/projecta1.jpg">
+      <div class="card-title" data-ru="Villa Es" data-en="Villa Es"></div>
+      <div class="card-sub" data-ru="Испания | 2025" data-en="Spain | 2025"></div>
+    </a>
+
+    <a href="projecta2.html" class="card">
+      <img src="images/projecta2.jpg">
+      <div class="card-title" data-ru="Villa Mn" data-en="Villa Mn"></div>
+      <div class="card-sub" data-ru="Черногория | 2024" data-en="Montenegro | 2024"></div>
+    </a>
+
+    <a href="projecta3.html" class="card">
+      <img src="images/projecta3.jpg">
+      <div class="card-title" data-ru="Villa P53" data-en="Villa P53"></div>
+      <div class="card-sub" data-ru="Черногория | 2023" data-en="Montenegro | 2023"></div>
+    </a>
+
+    <a href="projecta4.html" class="card">
+      <img src="images/projecta4.jpg">
+      <div class="card-title" data-ru="M house" data-en="M house"></div>
+      <div class="card-sub" data-ru="Москва | 2021" data-en="Moscow | 2021"></div>
+    </a>
+
+    <a href="projecta5.html" class="card">
+      <img src="images/projecta5.jpg">
+      <div class="card-title" data-ru="G house" data-en="G house"></div>
+      <div class="card-sub" data-ru="Москва | 2020" data-en="Moscow | 2020"></div>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div>BAAF ARCHITECTS © 2026</div>
+    <div>Architecture · Interior Design · Supervision</div>
+
+  </div>
+</footer>
+
+<script>
+
+function setLang(lang){
+  document.querySelectorAll('[data-ru]').forEach(el=>{
+    const text = el.getAttribute('data-' + lang);
+    if(text) el.innerText = text;
+  });
+
+  localStorage.setItem('lang', lang);
+}
+
+setLang(localStorage.getItem('lang') || 'en');
+
+</script>
+
+</body>
+</html>

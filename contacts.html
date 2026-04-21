@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CONTACTS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL FIX ===== */
+*{
+  box-sizing:border-box;
+}
+
+html, body{
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+  font-family:Inter;
+  background:#fff;
+  color:#858585;
+  padding-top:80px;
+}
+
+/* ===== HEADER ===== */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(14px);
+  z-index:100;
+}
+
+/* FLUID HEADER */
+.nav-inner{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:clamp(12px, 2vw, 18px) clamp(16px, 4vw, 60px);
+  gap:20px;
+}
+
+/* LOGO */
+.logo img{
+  height:clamp(65px, 2.2vw, 75px);
+  width:auto;
+}
+
+/* RIGHT MENU */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:clamp(12px, 2vw, 26px);
+  flex-wrap:wrap;
+}
+
+/* LINKS + LANG */
+nav a,
+.lang-switch span{
+  font-size:clamp(12px, 0.9vw, 14px);
+  color:#858585;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+/* HOVER */
+nav a:hover,
+.lang-switch span:hover{
+  color:#111;
+}
+
+.lang-switch{
+  display:flex;
+  gap:6px;
+}
+
+.slash{
+  opacity:0.4;
+}
+
+/* ===== MOBILE HEADER ===== */
+@media (max-width:768px){
+  .nav-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .nav-right{
+    width:100%;
+    justify-content:space-between;
+  }
+}
+
+@media (max-width:480px){
+  .nav-right{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:60vh;
+  display:flex;
+  align-items:center;
+  padding:0 80px;
+}
+
+.hero h1{
+  font-size:42px;
+  color:#111;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:18px;
+  color:#858585;
+  max-width:600px;
+  line-height:1.6;
+}
+
+/* ===== CONTACTS BLOCK ===== */
+.contacts{
+  padding:80px;
+}
+
+.contacts-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:40px;
+}
+
+.contacts-item{
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== ICONS ===== */
+.contacts-icon{
+  width:70px;
+  height:70px;
+  margin-bottom:16px;
+}
+
+.contacts-icon img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0.8;
+  transition:0.3s ease;
+}
+
+/* hover effect */
+.contacts-item:hover .contacts-icon img{
+  opacity:1;
+  transform:scale(1.05);
+}
+
+/* optional minimal style */
+.contacts-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== TEXT ===== */
+.contacts-item h3{
+  font-size:16px;
+  color:#111;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.contacts-item p{
+  font-size:14px;
+  color:#858585;
+  line-height:1.6;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  padding:40px 80px;
+  border-top:1px solid rgba(133,133,133,0.2);
+  margin-top:80px;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  color:#858585;
+}
+
+@media (max-width:768px){
+  .footer{
+    padding:30px 20px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-start;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<nav>
+  <div class="nav-inner">
+
+    <div class="logo">
+      <img src="images/logo.png">
+    </div>
+
+    <div class="nav-right">
+
+      <a href="index.html" data-ru="Главная" data-en="Main">Main</a>
+      <a href="services.html" data-ru="Услуги" data-en="Services">Services</a>
+      <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Contacts</a>
+
+      <div class="lang-switch">
+        <span onclick="setLang('ru')">RU</span>
+        <span class="slash">/</span>
+        <span onclick="setLang('en')">EN</span>
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+
+  <div>
+
+    <h1 data-ru="Контакты" data-en="Contacts"></h1>
+
+    <p data-ru="Свяжитесь с нами для обсуждения вашего проекта или сотрудничества."
+       data-en="Get in touch with us to discuss your project or collaboration."></p>  </div>
+
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="contacts">
+
+  <div class="contacts-grid">
+
+    <div class="contacts-item">
+
+      <div class="contacts-icon">
+        <img src="icons/pr.png" alt="">
+      </div>
+
+      <h3 data-ru="Адрес" data-en="Address"></h3>
+      <p>Moscow, Russia</p>
+    </div>
+
+    <div class="contacts-item">
+
+      <div class="contacts-icon">
+        <img src="icons/dz.png" alt="">
+      </div>
+
+      <h3 data-ru="Email" data-en="Email"></h3>
+      <p>studio@baafarch.ru</p>
+    </div>
+
+    <div class="contacts-item">
+
+      <div class="contacts-icon">
+        <img src="icons/sv.png" alt="">
+      </div>
+
+      <h3 data-ru="Телеграм" data-en="Telegram"></h3>
+      <p>@Baafarchitects</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div>BAAF ARCHITECTS © 2026</div>
+    <div>Architecture · Interior Design · Supervision</div>
+
+  </div>
+</footer>
+
+<script>
+
+function setLang(lang){
+  document.querySelectorAll('[data-ru]').forEach(el=>{
+    const text = el.getAttribute('data-' + lang);
+    if(text) el.innerText = text;
+  });
+
+  localStorage.setItem('lang', lang);
+}
+
+setLang(localStorage.getItem('lang') || 'en');
+
+</script>
+
+</body>
+</html>
